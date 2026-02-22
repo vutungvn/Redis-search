@@ -1,0 +1,10 @@
+services:
+  redis-search:
+    container_name: redis-search
+    image: redis/redis-stack-server:latest
+    restart: always
+    ports:
+      - "6381:6379"
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
